@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Day</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Playfair+Display:wght@700&family=Dancing+Script:wght@700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+overflow:hidden;
+font-family:'Cormorant Garamond',serif;
+}
+
+/* ===== VIEW SYSTEM ===== */
+.view{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+overflow:hidden;   /* prevent global scroll bleed */
+}
+
+.view.active{
+display:flex;
+z-index:999;
+}
+
+/* ================= LANDING ================= */
+
+#landing{
+background:url("scrapbook-bg.png") center center / cover no-repeat;
+position:relative;
+}
+
+.overlay-heart{
+position:absolute;
+width:185px;
+height:185px;
+top:50.7%;
+left:50.5%;
+transform:translate(-50%,-50%);
+cursor:pointer;
+z-index:20;
+fill:#b86a5a;
+mix-blend-mode:multiply;
+opacity:0.85;
+animation:heartbeat 1.6s ease-in-out infinite;
+filter:drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+}
+
+@keyframes heartbeat{
+0%,100%{transform:translate(-50%,-50%) scale(1);}
+50%{transform:translate(-50%,-50%) scale(1.07);}
+}
+
+/* ================= LETTER ================= */
+
+#letter{
+background:url("letter-bg.png") center center / cover no-repeat;
+overflow-y:auto;
+display:flex;
+justify-content:flex-start;   /* THIS is critical */
+align-items:flex-start;       /* THIS is critical */
+padding:60px 0;
+}
+
+#letter::-webkit-scrollbar{
+width:8px;
+}
+
+#letter::-webkit-scrollbar-thumb{
+background:#c74b50;
+border-radius:10px;
+}
+
+.scrap{
+background:rgba(255,248,231,0.9);
+backdrop-filter:blur(2px);
+padding:50px;
+border-radius:12px;
+box-shadow:0 20px 60px rgba(0,0,0,0.2);
+border:3px solid #e6d3b3;
+width:85%;
+max-width:620px;
+margin:0px auto;
+display:flex;
+flex-direction:column;
+text-align:left;
+}
+
+#letterText{
+font-size:20px;
+line-height:1.8;
+min-height:200px;
+}
+
+.next-btn{
+margin-top:25px;
+padding:12px 35px;
+background:#c74b50;
+color:white;
+border:none;
+border-radius:30px;
+font-family:'Dancing Script',cursive;
+font-size:22px;
+cursor:pointer;
+display:none;
+}
+
+/* ================= CHOICE ================= */
+
+#choice{
+background:url("choice-bg.png") center center / cover no-repeat;
+}
+
+#choice .scrap{
+min-height:450px;   /* slightly smaller height */
+justify-content:center;
+padding:35px 30px;
+}
+
+.choice-container{
+display:flex;
+gap:70px;
+justify-content:center;
+align-items:center;
+margin-top:30px;
+}
+
+.choice{
+display:flex;
+flex-direction:column;
+align-items:center;
+cursor:pointer;
+}
+
+.circle{
+width:160px;       /* slightly smaller */
+height:160px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 8px 25px rgba(0,0,0,0.15);
+transition:transform 0.3s ease;
+margin-bottom:18px;   /* spacing between icon & text */
+}
+
+.circle:hover{
+transform:scale(1.07);
+}
+
+/* Vinyl */
+.vinyl{
+background:black;
+position:relative;
+}
+
+.vinyl::after{
+content:"";
+width:38px;
+height:38px;
+background:#d4af37;
+border-radius:50%;
+position:absolute;
+}
+
+/* Flower */
+.flower{
+background:#ffd6e0;
+font-size:65px;
+}
+
+/* ================= VINYL PREMIUM ================= */
+
+#vinyl{
+background:url("vinyl-bg.png") center center / cover no-repeat;
+background-color: #f4efe6;
+position:relative;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index: 1000;
+}
+
+/* Warm vignette overlay */
+#vinyl::after{
+z-index:1;
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:radial-gradient(circle at center,
+rgba(255,240,220,0.15) 40%,
+rgba(120,80,50,0.35) 100%);
+pointer-events:none;
+}
+
+/* Collage container */
+.collage-container{
+z-index:5 ;
+position:relative;
+perspective:1000px;
+}
+
+.collage-img{
+max-width:500px;
+width:85%;
+transition:transform 0.2s ease-out;
+box-shadow:0 25px 70px rgba(0,0,0,0.4);
+border-radius:10px;
+}
+
+/* Vinyl wrapper */
+.vinyl-wrapper{
+position:absolute;
+bottom:60px;
+right:80px;
+width:160px;
+height:160px;
+z-index:6;
+}
+
+.spinning-vinyl{
+width:150px;
+height:150px;
+background:black;
+border-radius:50%;
+position:relative;
+animation:spin 4s linear infinite;
+box-shadow:0 12px 35px rgba(0,0,0,0.5);
+}
+
+.spinning-vinyl::after{
+content:"";
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:40px;
+height:40px;
+background:#d4af37;
+border-radius:50%;
+}
+
+/* Tonearm */
+.tonearm{
+position:absolute;
+top:-35px;
+left:70px;
+width:120px;
+height:8px;
+background:#c2b280;
+transform-origin:left center;
+animation:tonearmMove 1.5s ease forwards;
+}
+
+.tonearm::after{
+content:"";
+position:absolute;
+right:-10px;
+top:-6px;
+width:20px;
+height:20px;
+background:#444;
+border-radius:50%;
+}
+
+@keyframes tonearmMove{
+from{transform:rotate(-25deg);}
+to{transform:rotate(0deg);}
+}
+
+@keyframes spin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+/* Go Back button */
+.vinyl-back{
+position:absolute;
+bottom:50px;
+left:80px;
+padding:12px 32px;
+background:#c74b50;
+color:white;
+border:none;
+border-radius:30px;
+font-family:'Dancing Script',cursive;
+font-size:22px;
+cursor:pointer;
+z-index:7;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+/* ================= FLOWER ================= */
+
+#flower{
+background:url("flower-bg.png") center center / cover no-repeat;
+position:relative;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:0;
+}
+
+/* Floating petals */
+.flower-petals{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:1;
+}
+
+.flower-foreground{
+position:relative;
+z-index:2;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.flower-image{
+max-width:750px;
+width:90%;
+transition:transform 0.15s ease;
+box-shadow:0 30px 80px rgba(0,0,0,0.35);
+border-radius:12px;
+}
+
+
+.flower-continue{
+position:absolute;
+bottom:50px;
+right:80px;
+padding:12px 35px;
+background:#c74b50;
+color:white;
+border:none;
+border-radius:30px;
+font-family:'Dancing Script',cursive;
+font-size:22px;
+cursor:pointer;
+z-index:3;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.petal{
+position:absolute;
+width:25px;
+height:25px;
+background:url("petal.png") center / contain no-repeat;
+animation:floatPetal 8s linear infinite;
+opacity:0.8;
+}
+
+@keyframes floatPetal{
+0%{ transform:translateY(-50px) rotate(0deg); }
+100%{ transform:translateY(110vh) rotate(360deg); }
+}
+
+/* ================= PROPOSAL ================= */
+
+#proposal{
+background:linear-gradient(135deg,#ffd6e0,#ffc0cb);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.proposal-title{
+font-family:'Playfair Display',serif;
+font-size:32px;
+margin-bottom:30px;
+}
+
+.proposal-btn{
+padding:15px 40px;
+border:none;
+border-radius:30px;
+font-family:'Dancing Script',cursive;
+font-size:26px;
+cursor:pointer;
+transition:0.3s;
+min-width:120px;
+}
+
+#yes{
+background:#c74b50;
+color:white;
+}
+
+#no{
+background:#999;
+color:white;
+position:absolute;
+}
+
+/* ================= CELEBRATION ================= */
+
+#celebrate{
+background:radial-gradient(circle,#ffd700,#c74b50);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.celebrate-content{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:30px;
+animation:fadeIn 1.5s ease;
+}
+
+.celebrate-gif{
+max-width:500px;
+width:90%;
+border-radius:25px;
+box-shadow:0 25px 60px rgba(0,0,0,0.4);
+}
+
+.celebrate-text{
+font-family:'Playfair Display',serif;
+font-size:32px;
+color:white;
+text-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div class="view active" id="landing">
+<svg class="overlay-heart" id="heartClick" viewBox="0 0 24 24">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 
+2.09C13.09 3.81 14.76 3 16.5 
+3 19.58 3 22 5.42 22 8.5c0 
+3.78-3.4 6.86-8.55 
+11.54L12 21.35z"/>
+</svg>
+</div>
+
+<!-- LETTER -->
+<div class="view" id="letter">
+<div class="scrap">
+<div id="letterText"></div>
+<button class="next-btn" id="toChoice">Continue ↓</button>
+</div>
+</div>
+
+<!-- CHOICE -->
+<div class="view" id="choice">
+<div class="scrap">
+<h2 style="font-family:'Playfair Display',serif;">Choose One</h2>
+<div class="choice-container">
+<div class="choice" id="vinylChoice">
+<div class="circle vinyl"></div>
+<p>Vinyl Record</p>
+</div>
+<div class="choice" id="flowerChoice">
+<div class="circle flower">🌸</div>
+<p>Flower Bouquet</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- VINYL PREMIUM -->
+<div class="view" id="vinyl">
+
+<div class="collage-container">
+<img src="collage.png" class="collage-img" id="collageImage">
+</div>
+
+<div class="vinyl-wrapper">
+<div class="spinning-vinyl">
+<div class="tonearm"></div>
+</div>
+</div>
+
+<button class="vinyl-back" id="vinylBackBtn">
+Go Back
+</button>
+
+<audio id="vinylMusic" loop>
+<source src="cant-help-falling.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<!-- FLOWER -->
+<div class="view" id="flower">
+
+<div class="flower-petals" id="petalContainer"></div>
+
+<div class="flower-foreground">
+<img src="flower-foreground.png" class="flower-image">
+</div>
+
+<button class="flower-continue" id="toProposal">
+Continue
+</button>
+
+<audio id="flowerMusic" loop>
+<source src="flower-music.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<!-- PROPOSAL -->
+<div class="view" id="proposal">
+<h2 class="proposal-title">Will you be my Valentine?</h2>
+<button class="proposal-btn" id="yes">YES</button>
+<button class="proposal-btn" id="no">NO</button>
+</div>
+
+<!-- CELEBRATION -->
+<div class="view" id="celebrate">
+
+<div class="celebrate-content">
+
+<img src="ani.webp" class="celebrate-gif">
+
+<h2 class="celebrate-text">
+Happy Valentine's Day, Babe. <br>
+Thank you for choosing me again.
+</h2>
+
+</div>
+
+</div>
+
+<script>
+const views=document.querySelectorAll('.view');
+
+function show(id){
+views.forEach(v=>{
+v.classList.remove('active');
+v.style.display="none";
+});
+const target=document.getElementById(id);
+target.classList.add('active');
+target.style.display="flex";
+}
+
+document.getElementById('heartClick').onclick=()=>{
+show('letter');
+typeLetter();
+};
+
+const text=`I used to be the kind of person who kept the world at a distance, believing that guarding myself was the only way to live.
+ I never imagined I would become the man I am today, someone who wants to pour his heart out. Meeting you didn't just change me, it made
+ me discover a part of me that I didn't know existed. I am proud of who I am when I am with you, because you listen to me with the same grace 
+that I love listening to you.
+
+Thinking about our arguments this past week, I realized something important. When we fought, I felt us drifting, and that is the last thing I ever want. 
+I realized that I need to understand where you are coming from and not just what you're saying. I am committed to fixing that, not just ending the argument.
+For I have lost things in my life, Anjali, but what I have found with you is unlike anything else. These moments of conflict have only clarified how much I 
+long for you, even your scolds. You aren't just my girlfriend anymore, you are woven into my days and nights, you are my witness in times of laughter and cries.
+Whenever I've seen something beautiful, it had instinctively reminded me of you, but when I look around, I see food we could have shared, 
+or a road where I'd be holding your hand if you were around, I don't just feel your absence, I feel the certainty that I want these things to be our future. 
+
+I want us to build a place of our own and grow old together, not just because it's our dream, but because that is where we belong. 
+After all, tui amar chirokaal er shutki.
+I love you, and I always will.`;
+
+let i=0;
+function typeLetter(){
+if(i<text.length){
+document.getElementById('letterText').innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeLetter,40);
+}else{
+document.getElementById('toChoice').style.display="block";
+}
+}
+
+document.getElementById('toChoice').onclick=()=>show('choice');
+document.getElementById('flowerChoice').onclick=()=>show('flower');
+document.getElementById('toProposal').onclick = () => {
+stopFlowerMusic();
+show('proposal');
+};
+
+const noMessages=[
+"Are you sure? 🤨",
+"Kenoooooo? 😩",
+"Plis Plis Plis 😘",
+"Khoma korede ar korbo na 🙏💔",
+"Amake chere palanor kono upaye nei😁"
+];
+
+let clickCount=0;
+let yesScale=1;
+
+const noBtn=document.getElementById('no');
+const yesBtn=document.getElementById('yes');
+
+noBtn.onmouseover=()=>{
+let x=Math.random()*300;
+let y=Math.random()*150;
+noBtn.style.left=x+'px';
+noBtn.style.top=y+'px';
+};
+
+noBtn.onclick=()=>{
+if(clickCount<noMessages.length){
+noBtn.innerHTML="NO<br><span style='font-size:14px;'>(" + noMessages[clickCount] + ")</span>";
+}
+clickCount++;
+yesScale+=0.4;
+yesBtn.style.transform=`scale(${yesScale})`;
+if(yesScale>4){
+noBtn.style.display="none";
+}
+};
+
+yesBtn.onclick=()=>show('celebrate');
+
+/* ================= VINYL MUSIC ================= */
+
+const vinylMusic=document.getElementById("vinylMusic");
+
+document.getElementById('vinylChoice').onclick=()=>{
+show('vinyl');
+vinylMusic.currentTime=0;
+vinylMusic.play();
+};
+
+function stopMusic(){
+vinylMusic.pause();
+vinylMusic.currentTime=0;
+}
+
+document.getElementById('vinylBackBtn').onclick=()=>{
+stopMusic();
+show('choice');
+};
+
+
+/* ================= FLOWER MUSIC ================= */
+
+const flowerMusic = document.getElementById("flowerMusic");
+
+document.getElementById('flowerChoice').onclick = () => {
+show('flower');
+flowerMusic.currentTime = 0;
+flowerMusic.play();
+};
+
+function stopFlowerMusic(){
+flowerMusic.pause();
+flowerMusic.currentTime = 0;
+}
+
+document.getElementById('toProposal').onclick = () => {
+stopFlowerMusic();
+show('proposal');
+};
+
+
+/* ================= PARALLAX ================= */
+
+const collage=document.getElementById("collageImage");
+
+document.addEventListener("mousemove",(e)=>{
+if(document.getElementById("vinyl").classList.contains("active")){
+let x=(window.innerWidth/2 - e.clientX)/40;
+let y=(window.innerHeight/2 - e.clientY)/40;
+collage.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`;
+}
+});
+
+/* ================= FLOWER PETALS ================= */
+
+const petalContainer = document.getElementById("petalContainer");
+
+function createPetal(){
+if(!document.getElementById("flower").classList.contains("active")) return;
+
+const petal=document.createElement("div");
+petal.classList.add("petal");
+
+petal.style.left=Math.random()*100+"vw";
+petal.style.animationDuration=(5+Math.random()*5)+"s";
+
+petal.style.opacity=0.85 + Math.random()*0.25;
+
+let size = 15 + Math.random()*20;
+petal.style.width=size+"px";
+petal.style.height=size+"px";
+
+petalContainer.appendChild(petal);
+
+setTimeout(()=>{
+petal.remove();
+},10000);
+}
+
+setInterval(createPetal,300);
+
+/* Flower foreground parallax */
+const flowerImage = document.querySelector(".flower-image");
+
+document.addEventListener("mousemove",(e)=>{
+if(document.getElementById("flower").classList.contains("active")){
+let x=(window.innerWidth/2 - e.clientX)/60;
+let y=(window.innerHeight/2 - e.clientY)/60;
+flowerImage.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`;
+}
+});
+
+</script>
+
+</body>
+</html>
